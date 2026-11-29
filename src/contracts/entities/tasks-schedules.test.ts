@@ -35,6 +35,22 @@ describe("schedule config schemas", () => {
     }
   });
 
+  it("refuses a once time whose UTC year is past 9999", () => {
+    for (const at of [
+      "9999-12-31T23:59:59.999Z",
+      "9999-12-31T23:59:59+15:00",
+      "9999-12-31T09:00:00+05:00",
+    ]) {
+      expect(taskOnceConfigSchema.safeParse({ at }).success).toBe(true);
+    }
+    for (const at of [
+      "9999-12-31T23:00:00-01:00",
+      "9999-12-31T23:30:00-15:00",
+    ]) {
+      expect(taskOnceConfigSchema.safeParse({ at }).success).toBe(false);
+    }
+  });
+
   it("defaults cron timezone to UTC", () => {
     expect(
       taskCronConfigSchema.parse({ expression: "0 9 * * *" })

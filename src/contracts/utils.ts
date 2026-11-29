@@ -42,13 +42,21 @@ const MAX_OFFSET_HOURS = 15;
  * `0000-12-31T19:00:00.000Z`), and an offset of 16 hours or more, such as
  * `+23:59`. A route that passes the instant on would answer 500 instead of
  * `validation_failed`.
+ *
+ * The UTC year also stops at 9999. PostgreSQL holds later instants, but
+ * `9999-12-31T23:00:00-01:00` is `+010000-01-01T00:00:00.000Z` to
+ * `toISOString()`, which PostgreSQL refuses, and PostgreSQL answers it as
+ * `10000-01-01T00:00:00+00:00`, which no four-digit-year date-time matches.
  */
-export const instantSchema = z.iso
-  .datetime({ offset: true })
-  .refine(
-    (instant) =>
+export const instantSchema = z.iso.datetime({ offset: true }).refine(
+  (instant) => {
+    const utcYear = new Date(instant).getUTCFullYear();
+    return (
       !instant.startsWith("0000-") &&
-      new Date(instant).getUTCFullYear() >= 1 &&
-      Number(OFFSET_PATTERN.exec(instant)?.[1] ?? 0) <= MAX_OFFSET_HOURS,
-    { message: "Not an instant PostgreSQL's timestamptz holds." }
-  );
+      utcYear >= 1 &&
+      utcYear <= 9999 &&
+      Number(OFFSET_PATTERN.exec(instant)?.[1] ?? 0) <= MAX_OFFSET_HOURS
+    );
+  },
+  { message: "Not an instant PostgreSQL's timestamptz holds." }
+);

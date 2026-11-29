@@ -39,14 +39,14 @@ export async function chat(
   }
   /**
    * URL presence is the mode: no `sessionId` → create
-   * (`POST /v1/agents/:agentId/sessions`, server mints the `ss_` id,
+   * (`POST /v1/turns/agents/:agentId/sessions`, server mints the `ss_` id,
    * returned via `Location`); `sessionId` present → resume
-   * (`POST /v1/agents/:agentId/sessions/:sessionId`).
+   * (`POST /v1/turns/agents/:agentId/sessions/:sessionId`).
    */
   const path =
     input.sessionId === undefined
-      ? apiPath`/v1/agents/${input.agentId}/sessions`
-      : apiPath`/v1/agents/${input.agentId}/sessions/${input.sessionId}`;
+      ? apiPath`/v1/turns/agents/${input.agentId}/sessions`
+      : apiPath`/v1/turns/agents/${input.agentId}/sessions/${input.sessionId}`;
   const response = await requestStream(config, path, {
     json: body,
     method: "POST",
@@ -72,7 +72,7 @@ export async function continueChat(
 ): Promise<ChatResult> {
   const response = await requestStream(
     config,
-    apiPath`/v1/agents/${input.agentId}/sessions/${input.sessionId}/tool-approvals/continue`,
+    apiPath`/v1/turns/agents/${input.agentId}/sessions/${input.sessionId}/tool-approvals/continue`,
     {
       json: {
         decisions: input.decisions,
@@ -499,7 +499,7 @@ export async function completion(
   input: CompletionInput
 ): Promise<CompletionResult> {
   const body = buildStatelessGenerationBody(input, { type: "text" });
-  const path = apiPath`/v1/agents/${input.agentId}/generation`;
+  const path = apiPath`/v1/turns/agents/${input.agentId}/generation`;
   const response = await requestStream(config, path, {
     json: body,
     method: "POST",
@@ -549,7 +549,7 @@ export async function objectGeneration(
     type: "object",
     schema: input.schema,
   });
-  const path = apiPath`/v1/agents/${input.agentId}/generation`;
+  const path = apiPath`/v1/turns/agents/${input.agentId}/generation`;
   const response = await requestStream(config, path, {
     json: body,
     method: "POST",

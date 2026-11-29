@@ -295,7 +295,8 @@ describe("installed SDK consumer contract", () => {
 
       if (
         request.method === "POST" &&
-        request.url === `/v1/agents/${agent.id}/sessions/${functionSessionId}`
+        request.url ===
+          `/v1/turns/agents/${agent.id}/sessions/${functionSessionId}`
       ) {
         const resultReceived = new Promise<unknown>((resolve) => {
           resolveFunctionResult = resolve;
@@ -345,7 +346,7 @@ describe("installed SDK consumer contract", () => {
 
       if (
         request.method === "POST" &&
-        request.url === `/v1/agents/${agent.id}/sessions`
+        request.url === `/v1/turns/agents/${agent.id}/sessions`
       ) {
         response.writeHead(201, {
           "content-type": "text/event-stream",
@@ -370,7 +371,7 @@ describe("installed SDK consumer contract", () => {
 
       if (
         request.method === "POST" &&
-        request.url === `/v1/agents/${agent.id}/generation`
+        request.url === `/v1/turns/agents/${agent.id}/generation`
       ) {
         response.writeHead(200, {
           "content-type": "text/plain",

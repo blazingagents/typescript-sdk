@@ -21,7 +21,7 @@ describe("client.object", () => {
       schema: { type: "object", properties: { name: { type: "string" } } },
     });
     expect(calls[0].url).toBe(
-      `${BASE}/v1/agents/ag_0123456789abcdef/generation`
+      `${BASE}/v1/turns/agents/ag_0123456789abcdef/generation`
     );
     const body = JSON.parse(calls[0].init?.body as string);
     expect(calls[0].init?.method).toBe("POST");

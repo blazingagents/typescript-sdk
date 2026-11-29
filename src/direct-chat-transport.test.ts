@@ -72,7 +72,7 @@ describe("BlazingAgentsDirectChatTransport", () => {
     });
     expect(await collect(stream)).toEqual(chatChunks);
     expect(fetch).toHaveBeenCalledWith(
-      `${BASE}/v1/agents/${agentId}/sessions/${mintedSessionId}`,
+      `${BASE}/v1/turns/agents/${agentId}/sessions/${mintedSessionId}`,
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ messages: [message] }),
@@ -139,12 +139,12 @@ describe("BlazingAgentsDirectChatTransport", () => {
     expect(onSessionId).toHaveBeenCalledOnce();
     expect(requests).toEqual([
       {
-        url: `http://localhost:8787/v1/agents/${agentId}/sessions`,
+        url: `http://localhost:8787/v1/turns/agents/${agentId}/sessions`,
         body: { messages: [message], trigger: "submit-message" },
         signal: controller.signal,
       },
       {
-        url: `http://localhost:8787/v1/agents/${agentId}/sessions/${mintedSessionId}`,
+        url: `http://localhost:8787/v1/turns/agents/${agentId}/sessions/${mintedSessionId}`,
         body: {
           messages: [message],
           messageId: "assistant-1",
@@ -351,7 +351,7 @@ describe("BlazingAgentsDirectChatTransport", () => {
     );
     expect(requests).toEqual([
       {
-        url: `${BASE}/v1/agents/${agentId}/sessions`,
+        url: `${BASE}/v1/turns/agents/${agentId}/sessions`,
         authorization: "Bearer first",
         body: {
           messages: [message],
@@ -361,7 +361,7 @@ describe("BlazingAgentsDirectChatTransport", () => {
         },
       },
       {
-        url: `${BASE}/v1/agents/${agentId}/sessions/${mintedSessionId}`,
+        url: `${BASE}/v1/turns/agents/${agentId}/sessions/${mintedSessionId}`,
         authorization: "Bearer second",
         body: { messages: [message], trigger: "submit-message" },
       },
@@ -465,7 +465,7 @@ describe("BlazingAgentsDirectChatTransport", () => {
       )
     ).toEqual(chatChunks);
     expect(assistant).toEqual(snapshot);
-    const base = `${BASE}/v1/agents/${agentId}/sessions/${mintedSessionId}`;
+    const base = `${BASE}/v1/turns/agents/${agentId}/sessions/${mintedSessionId}`;
     expect(requests).toEqual([
       {
         url: `${base}/tool-approvals/continue`,
@@ -539,7 +539,7 @@ describe("BlazingAgentsDirectChatTransport", () => {
         })
       )
     ).toEqual(chatChunks);
-    const base = `${BASE}/v1/agents/${agentId}/sessions/${mintedSessionId}`;
+    const base = `${BASE}/v1/turns/agents/${agentId}/sessions/${mintedSessionId}`;
     expect(requests.map(({ method, url }) => `${method} ${url}`)).toEqual([
       `POST ${base}/tool-approvals/continue`,
     ]);

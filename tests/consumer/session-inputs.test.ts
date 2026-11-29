@@ -57,7 +57,7 @@ it("uses installed steer receipts and streams explicit batches and one-call appr
     body: unknown;
   }[] = [];
   const release = Promise.withResolvers<void>();
-  const sessionPath = `/v1/agents/${target.agentId}/sessions/${target.sessionId}`;
+  const sessionPath = `/v1/turns/agents/${target.agentId}/sessions/${target.sessionId}`;
   const server = createServer(async (request, response) => {
     let raw = "";
     for await (const chunk of request) {

@@ -86,8 +86,8 @@ export class BlazingAgents extends BlazingAgentsRest {
   }
 
   /**
-   * `POST /v1/agents/:agentId/sessions` (create, no `sessionId`) or
-   * `POST /v1/agents/:agentId/sessions/:sessionId` (resume). Returns the
+   * `POST /v1/turns/agents/:agentId/sessions` (create, no `sessionId`) or
+   * `POST /v1/turns/agents/:agentId/sessions/:sessionId` (resume). Returns the
    * session id and a byte-compatible SSE relay for `useChat`.
    * @param input - Agent, message or stored Prompt, and optional existing Session.
    * @returns The Session ID promise and single-owner SSE accessors.
@@ -107,7 +107,7 @@ export class BlazingAgents extends BlazingAgentsRest {
   }
 
   /**
-   * `POST /v1/agents/:agentId/generation` — stateless one-shot text
+   * `POST /v1/turns/agents/:agentId/generation` — stateless one-shot text
    * stream. Returns `textStream` + `await result.text` + `toResponse()`.
    * @param input - Agent and literal prompt or stored Prompt reference.
    * @returns Independent text stream, final text promise, and response relay.
@@ -117,7 +117,7 @@ export class BlazingAgents extends BlazingAgentsRest {
   }
 
   /**
-   * `POST /v1/agents/:agentId/generation` — stateless structured output.
+   * `POST /v1/turns/agents/:agentId/generation` — stateless structured output.
    * Returns `partialObjectStream` + `await result.object` + `toResponse()`.
    * @param input - Agent, prompt source, and JSON output schema.
    * @returns Partial JSON objects, a final JSON promise, and a text response relay.

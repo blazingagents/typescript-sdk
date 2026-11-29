@@ -9,7 +9,7 @@ import {
 } from "./test/generation-fixtures.ts";
 
 describe("client.chat requests", () => {
-  it("create: posts the message body to /v1/agents/:agentId/sessions (no id/mode)", async () => {
+  it("create: posts the message body to /v1/turns/agents/:agentId/sessions (no id/mode)", async () => {
     const { fetch, calls } = createMockCreateFetch(sseStream(chatChunks));
     const c = client(fetch);
     await c.chat({
@@ -21,7 +21,9 @@ describe("client.chat requests", () => {
       },
     });
     expect(calls).toHaveLength(1);
-    expect(calls[0].url).toBe(`${BASE}/v1/agents/ag_0123456789abcdef/sessions`);
+    expect(calls[0].url).toBe(
+      `${BASE}/v1/turns/agents/ag_0123456789abcdef/sessions`
+    );
     expect(calls[0].init?.method).toBe("POST");
     const body = JSON.parse(calls[0].init?.body as string);
     expect(body).toMatchObject({
@@ -51,7 +53,7 @@ describe("client.chat requests", () => {
     expect(await result.sessionId).toBe(mintedSessionId);
   });
 
-  it("resume: posts to /v1/agents/:agentId/sessions/:sessionId with the message body", async () => {
+  it("resume: posts to /v1/turns/agents/:agentId/sessions/:sessionId with the message body", async () => {
     const { fetch, calls } = createMockFetch({ stream: sseStream(chatChunks) });
     const c = client(fetch);
     await c.chat({
@@ -65,7 +67,7 @@ describe("client.chat requests", () => {
     });
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(
-      `${BASE}/v1/agents/ag_0123456789abcdef/sessions/ss_0123456789abcdef`
+      `${BASE}/v1/turns/agents/ag_0123456789abcdef/sessions/ss_0123456789abcdef`
     );
     const body = JSON.parse(calls[0].init?.body as string);
     expect(body).toMatchObject({

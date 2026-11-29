@@ -158,7 +158,7 @@ const decisions = [
   { approvalId: "approval-1", approved: true },
   { approvalId: "approval-2", approved: false, reason: "No" },
 ];
-const continuePath = `/v1/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`;
+const continuePath = `/v1/turns/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`;
 const messagesPath = `/v1/agents/${agentId}/sessions/${sessionId}/messages`;
 const inputsPath = `/v1/agents/${agentId}/sessions/${sessionId}/inputs`;
 const storedPage = [
@@ -204,7 +204,7 @@ describe("createChatRelay", () => {
 
     expect(calls).toHaveLength(1);
     expect(calls[0].method).toBe("POST");
-    expect(calls[0].path).toBe(`/v1/agents/${agentId}/sessions`);
+    expect(calls[0].path).toBe(`/v1/turns/agents/${agentId}/sessions`);
     expect(calls[0].headers.get(SCOPE_HEADER)).toBe("user-a");
     expect(calls[0].headers.get("authorization")).toBe("Bearer ba_test");
     expect(calls[0].body).toEqual({
@@ -241,8 +241,8 @@ describe("createChatRelay", () => {
     ).text();
 
     expect(calls.map((call) => call.path)).toEqual([
-      `/v1/agents/${agentId}/sessions/${sessionId}`,
-      `/v1/agents/${agentId}/sessions/${sessionId}`,
+      `/v1/turns/agents/${agentId}/sessions/${sessionId}`,
+      `/v1/turns/agents/${agentId}/sessions/${sessionId}`,
     ]);
     expect(calls.map((call) => call.headers.get(SCOPE_HEADER))).toEqual([
       "user-a",
@@ -746,7 +746,7 @@ describe("createCompletionRelay", () => {
     expect(await response.text()).toBe("Done");
     expect(response.headers.get("x-request-id")).toBe("req-completion");
     expect(calls).toHaveLength(1);
-    expect(calls[0].path).toBe(`/v1/agents/${agentId}/generation`);
+    expect(calls[0].path).toBe(`/v1/turns/agents/${agentId}/generation`);
     expect(calls[0].headers.get(SCOPE_HEADER)).toBe("user-a");
     expect(calls[0].body).toEqual({
       metadata: context.metadata,

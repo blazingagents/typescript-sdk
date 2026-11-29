@@ -23,7 +23,7 @@ End-user or the Agent from the request body.
 
 | `op` | Request body | API request | Success response |
 | --- | --- | --- | --- |
-| `chat` | `{ op, message, messageId?, sessionId?, trigger? }` | A user `message` without `sessionId`: `POST /v1/agents/{agentId}/sessions`. A user `message` with `sessionId`: `POST /v1/agents/{agentId}/sessions/{sessionId}`. An assistant `message`: `POST /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue`. | The API's status and AI SDK UI message stream (`text/event-stream`), with its `Location`, `x-ba-turn-id`, and `x-request-id` headers. |
+| `chat` | `{ op, message, messageId?, sessionId?, trigger? }` | A user `message` without `sessionId`: `POST /v1/turns/agents/{agentId}/sessions`. A user `message` with `sessionId`: `POST /v1/turns/agents/{agentId}/sessions/{sessionId}`. An assistant `message`: `POST /v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue`. | The API's status and AI SDK UI message stream (`text/event-stream`), with its `Location`, `x-ba-turn-id`, and `x-request-id` headers. |
 | `history` | `{ op, sessionId, cursor? }` | `GET /v1/agents/{agentId}/sessions/{sessionId}/messages?limit=200`, plus `&cursor={cursor}` when the body has one. | `200` with `{ "data": [...], "nextCursor": string \| null }`. |
 | `steer` | `{ op, sessionId, requestId, message }` | `POST /v1/agents/{agentId}/sessions/{sessionId}/inputs` with `{ "requestId", "message" }`. | `202` with `{ "state": "accepted" \| "committed" \| "not_placed" }`. |
 

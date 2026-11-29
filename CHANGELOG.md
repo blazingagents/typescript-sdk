@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `instantSchema`, and with it a `once` schedule's `at`, refuses an instant whose UTC year is past 9999, such as `9999-12-31T23:00:00-01:00`. The API answered `500` for one where it now answers `validation_failed`.
+
 ## 0.58.0
 
 ### Added

@@ -287,8 +287,8 @@ export const resolveChatFunctionResponseSchema = z
   .strip();
 
 /**
- * `POST /v1/agents/{agentId}/sessions` (create) and
- * `POST /v1/agents/{agentId}/sessions/{sessionId}` (resume) request body.
+ * `POST /v1/turns/agents/{agentId}/sessions` (create) and
+ * `POST /v1/turns/agents/{agentId}/sessions/{sessionId}` (resume) request body.
  * The URL selects the mode; on create the platform mints the `ss_` id and
  * returns it in `Location`. Exactly one of `messages` or `promptId` is
  * required, and `variables` requires `promptId`. Regenerate is resume-only,
@@ -392,7 +392,7 @@ export const chatRequestBodySchema = z
   );
 
 /**
- * `POST /v1/agents/{agentId}/generation` — the single stateless generation
+ * `POST /v1/turns/agents/{agentId}/generation` — the single stateless generation
  * boundary. Output selection is explicit on the wire while prompt selection
  * remains the existing exclusive literal-or-stored-Prompt choice.
  */

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The SDK sends the four Turn operations under `/v1/turns/`. Chat create moves from `POST /v1/agents/{agentId}/sessions` to `POST /v1/turns/agents/{agentId}/sessions`. Chat resume moves from `POST /v1/agents/{agentId}/sessions/{sessionId}` to `POST /v1/turns/agents/{agentId}/sessions/{sessionId}`. The tool approval continuation moves from `POST /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` to `POST /v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue`. Generation moves from `POST /v1/agents/{agentId}/generation` to `POST /v1/turns/agents/{agentId}/generation`. The SDK needs a platform that serves the new paths.
+
 ## 0.58.1
 
 ### Fixed

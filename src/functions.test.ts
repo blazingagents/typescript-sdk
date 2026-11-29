@@ -1232,7 +1232,7 @@ describe("continueChat", () => {
 
     expect(calls[0]).toMatchObject({
       method: "POST",
-      path: `/v1/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`,
+      path: `/v1/turns/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`,
       body: {
         decisions: [{ approvalId: "approval-1", approved: true }],
         functions: expect.objectContaining({ getOrder: expect.anything() }),
@@ -1276,7 +1276,7 @@ describe("continueChat", () => {
     source.close();
     await readAll(result.toStream());
     expect(calls.map((call) => `${call.method} ${call.path}`)).toEqual([
-      `POST /v1/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`,
+      `POST /v1/turns/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`,
     ]);
   });
 });
@@ -1322,7 +1322,7 @@ describe("approval relay without a registry", () => {
     source.close();
     expect(await response.text()).toBe("");
     expect(calls[0].path).toBe(
-      `/v1/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`
+      `/v1/turns/agents/${agentId}/sessions/${sessionId}/tool-approvals/continue`
     );
     expect(calls[0].headers.get("x-ba-user-id")).toBe("user-a");
     expect((of("/result")[0].body as { outcome: unknown }).outcome).toEqual({

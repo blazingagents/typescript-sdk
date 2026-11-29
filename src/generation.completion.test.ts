@@ -14,7 +14,7 @@ describe("client.completion", () => {
     const c = client(fetch);
     await c.completion({ agentId: "ag_0123456789abcdef", prompt: "hi" });
     expect(calls[0].url).toBe(
-      `${BASE}/v1/agents/ag_0123456789abcdef/generation`
+      `${BASE}/v1/turns/agents/ag_0123456789abcdef/generation`
     );
     const body = JSON.parse(calls[0].init?.body as string);
     expect(body).toEqual({ prompt: "hi", output: { type: "text" } });

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The `ai` peer dependency is `^7.1.1`, the release the SDK is developed and tested against. An app on `ai` 7.0.x must upgrade it with the SDK.
+
 ## 0.59.0
 
 ### Changed

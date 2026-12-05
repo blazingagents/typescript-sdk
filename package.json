@@ -57,7 +57,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitest/coverage-v8": "^4.1.10",
-    "ai": "^7.0.84",
+    "ai": "^7.1.1",
     "esbuild": "0.28.2",
     "happy-dom": "^20.14.6",
     "knip": "^6.41.0",

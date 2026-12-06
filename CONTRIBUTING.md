@@ -3,9 +3,9 @@
 ## Changelog
 
 `CHANGELOG.md` has one `## X.Y.Z` entry per release, newest first. Group the
-changes under `### Added`, `### Changed`, `### Deprecated`, `### Removed`, and
-`### Fixed`. An entry that deprecates or removes something shows the migration
-from the old call to the new one, as `AGENTS.md` requires. The entry becomes
+changes under `### Added`, `### Changed`, `### Removed`, and `### Fixed`. An
+entry that removes or renames something shows the migration from the old call
+to the new one, as `AGENTS.md` requires. The entry becomes
 the release's GitHub release notes, so write it for Tenants.
 
 ## Releasing

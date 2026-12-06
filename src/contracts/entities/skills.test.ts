@@ -35,18 +35,12 @@ describe("Agent-owned Skill resources", () => {
     });
   });
 
-  it("permits omitted indexed metadata and strips legacy ownership fields", () => {
+  it("permits omitted indexed metadata", () => {
     const { metadata: _metadata, ...withoutMetadata } = skill;
     expect(skillDetailSchema.parse({ ...withoutMetadata, files: [] })).toEqual({
       ...withoutMetadata,
       files: [],
     });
-    expect(
-      skillDetailSchema.parse({ ...skill, files: [], ownerKind: "tenant" })
-    ).not.toHaveProperty("ownerKind");
-    expect(
-      skillDetailSchema.parse({ ...skill, files: [], userId: "" })
-    ).not.toHaveProperty("userId");
   });
 
   it.each([

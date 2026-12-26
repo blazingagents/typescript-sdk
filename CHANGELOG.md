@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `spendingLimitSchema` refuses every `amountUsd` with more than six decimals, such as `4360329.557377999`. It let some through that the API then refused.
+
 ## 0.60.0
 
 ### Changed

@@ -36,6 +36,8 @@ describe("spending-limit contracts", () => {
     0,
     -1,
     0.000_000_1,
+    1e-300,
+    4_360_329.557_377_999,
     1_000_000_001,
     Number.NaN,
     Number.POSITIVE_INFINITY,
@@ -44,6 +46,15 @@ describe("spending-limit contracts", () => {
       spendingLimitSchema.safeParse({ ...config, amountUsd }).success
     ).toBe(false);
   });
+
+  it.each([0.000_001, 0.1, 4_360_329.557_378, 999_999_999.999_999, 1e9])(
+    "accepts amount %s",
+    (amountUsd) => {
+      expect(
+        spendingLimitSchema.parse({ ...config, amountUsd }).amountUsd
+      ).toBe(amountUsd);
+    }
+  );
 
   it.each(["2026-02-30", "2026-1-1", "2026-01-31T00:00:00Z", "0000-01-01"])(
     "rejects invalid date %s",

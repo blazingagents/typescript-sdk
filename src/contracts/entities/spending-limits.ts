@@ -9,7 +9,16 @@ export const spendingLimitResetIntervalSchema = z.enum([
 ]);
 export const spendingLimitSchema = z
   .object({
-    amountUsd: z.number().positive().max(1_000_000_000).multipleOf(0.000_001),
+    /** `multipleOf(0.000_001)` compares in floating point, so it lets some amounts with more decimals through. */
+    amountUsd: z
+      .number()
+      .positive()
+      .max(1_000_000_000)
+      .refine(
+        (amount) => Number(amount.toFixed(6)) === amount,
+        "Must have at most six decimals"
+      )
+      .describe("US dollars, with at most six decimals."),
     resetStartDate: calendarDateSchema,
     resetInterval: spendingLimitResetIntervalSchema,
   })
